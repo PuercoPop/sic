@@ -428,6 +428,7 @@ class Tag(models.Model):
     id = models.AutoField(primary_key=True)
     name = models.CharField(null=False, blank=False, max_length=40, unique=True)
     hex_color = models.CharField(max_length=7, null=True, blank=True, default="#ffffff")
+    description = models.TextField(null=False, blank=True)
     created = models.DateTimeField(auto_now_add=True)
     parents = models.ManyToManyField("Tag", related_name="children", blank=True)
 
